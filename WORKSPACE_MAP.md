@@ -29,6 +29,7 @@ For proposed post-Iron trade gates, map-specific exports and shared reserve limi
 | Seasons, temperature, local rain and snow, fog, wind, weather buffs or weather events (eclipse, eruption, tsunami) | **ucucraft-weather** · [Behavior and commands](../ucucraft-weather/README.md), [test protocol](../ucucraft-weather/docs/TEST_PROTOCOL.md) and [climate tables](../ucucraft-weather/src/main/resources/climate.yml). Paper plugin with optional Natural Resources and PlaceholderAPI integrations. It registers its own fog and sky data pack at bootstrap and serves its own resource pack (port 8102) alongside the Items pack. |
 | Regional crops, seeds, dishes and food buffs | **ucucraft-farming** · [Behavior and commands](../ucucraft-farming/README.md), [crop table](../ucucraft-farming/src/main/resources/config.yml) and [test protocol](../ucucraft-farming/TEST_PROTOCOL.md). Requires Items for every seed, harvest and dish. Weather and Natural Resources are optional. |
 | Ship construction, kits, passenger seats and piloting | **BlockShips** · [UCUCraft fork](../BlockShips/README.md). Countries config owns the minimum era per asset. DefCoreLib is a required runtime dependency. |
+| The settings the live server runs with: every plugin's config and Paper's settings, without secrets or player data | **ucucraft-configs** (private) · [Layout, what is left out and how to update](../ucucraft-configs/README.md). `scripts/pull.sh` copies them from the server. |
 
 ## Cross-repo contracts
 
