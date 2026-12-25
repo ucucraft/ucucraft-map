@@ -7,8 +7,8 @@ import net.minecraft.world.level.levelgen.RandomState;
 import sea.OreProvinces.Ore;
 
 /**
- * Ore provinces: every region has iron, Heartland has no rare ores, and diamonds stay
- * confined to a small share of the land.
+ * Ore provinces: every region has iron, Heartland has no rare ores, diamonds stay confined to a
+ * small share of the land, geodes form in four regions and Beryl leads in emeralds.
  */
 public final class OreCheck {
     public static void check(NoiseBasedChunkGenerator gen, RandomState rng, boolean mega, int divisor, LevelHeightAccessor bounds) {
@@ -16,6 +16,15 @@ public final class OreCheck {
         for (int r = 0; r <= OreProvinces.OCEAN; r++)
             if (OreProvinces.richnessTable(r, Ore.IRON) <= 0 && r != OreProvinces.OCEAN)
                 throw new AssertionError("Region " + r + " has no iron at all");
+        // Amethyst geodes regrow forever, so any geode is an endless supply: only four regions get them.
+        java.util.Set<Integer> geodes = java.util.Set.of(11, 13, 17, 26);   // deepeye, marblehold, whisperdeep, geodehaven
+        for (int r = 0; r <= OreProvinces.OCEAN; r++)
+            if ((OreProvinces.richnessTable(r, Ore.AMETHYST) > 0) != geodes.contains(r))
+                throw new AssertionError("Region " + r + " amethyst " + OreProvinces.richnessTable(r, Ore.AMETHYST));
+        // Beryl stays the richest emerald region.
+        for (int r = 0; r <= OreProvinces.OCEAN; r++)
+            if (r != 14 && OreProvinces.richnessTable(r, Ore.EMERALD) >= OreProvinces.richnessTable(14, Ore.EMERALD))
+                throw new AssertionError("Region " + r + " out-emeralds Beryl");
         // Heartland: no diamonds, gold, lapis or emerald at its centre in this preset.
         int hx = 312 * 3 / divisor, hz = -299 * 3 / divisor;
         for (Ore o : new Ore[]{Ore.DIAMOND, Ore.GOLD, Ore.LAPIS, Ore.EMERALD})

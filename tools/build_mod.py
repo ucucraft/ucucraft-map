@@ -320,6 +320,11 @@ def prepare(game, resources):
             features[9].insert(0, 'sundered_sea:giant_trees')
             while len(features) < 11: features.append([])
             features[10].extend(['sundered_sea:monument_base', 'sundered_sea:winter_shore'])
+            # Emerald ore in every land and cave biome, so OreProvinces decides where it forms
+            # instead of vanilla's mountain list. Vanilla always lists it last in underground ores,
+            # so appending it keeps the feature order consistent.
+            if biome not in ocean and 'minecraft:ore_emerald' not in features[6]:
+                features[6].append('minecraft:ore_emerald')
         # Palms: a few tries per chunk in the biomes that can hold them; sea.PalmFeature keeps
         # those by an oasis, on a warm beach or on warm island ground. Right after the giants.
         dump(resources, 'data/sundered_sea/worldgen/feature/palms.json', {'type': 'sundered_sea:palms'})
@@ -352,7 +357,7 @@ def prepare(game, resources):
     dump(resources, 'assets/sundered_sea/lang/en_us.json',
          {**{'generator.sundered_sea.'+key:value for key,value in labels.items()}, 'block.sundered_sea.quicksand':'Quicksand'})
     dump(resources, 'assets/sundered_sea/lang/uk_ua.json', {'block.sundered_sea.quicksand':'Сипучий пісок'})
-    dump(resources, 'fabric.mod.json', {'schemaVersion':1,'id':'sundered_sea','version':'0.9.7',
+    dump(resources, 'fabric.mod.json', {'schemaVersion':1,'id':'sundered_sea','version':'0.9.8',
          'name':'The Sundered Sea','description':'Authored continents, compact maps and native Minecraft caves.',
          'environment':'*','entrypoints':{'main':['sea.SunderedSea']},
          'depends':{'fabricloader':'>=0.19.5','fabric-api':'*','minecraft':version['id'],'java':'>=25'}})
@@ -399,7 +404,7 @@ def main():
     subprocess.run([str(javac),'--release','25','-cp',classpath,'-d',str(classes),str(shim),*map(str,sources)],check=True)
     subprocess.run([str(javac.with_name('java')), '-Xmx2G', '-cp', os.pathsep.join([str(classes),classpath]),
                     'sea.TerrainBake', str(resources / 'sea/terrain.bin'), str(resources / 'sea/erosion.bin')],check=True)
-    output = ROOT / f'dist/sundered-sea-{game_version}-0.9.7.jar'
+    output = ROOT / f'dist/sundered-sea-{game_version}-0.9.8.jar'
     output.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as z:
         for base in [resources,classes]:

@@ -125,6 +125,17 @@ Build with `tools/build_mod.py` and check with `tools/check_mod.py` for 26.3 or 
 
 `WinterMapCheck` covers island materials, coastal temperatures, powder frequency, quicksand placement, tree exclusions, cliffs and crater columns on the eight presets. The monument test uses synthetic water and an existing pillar at a chunk boundary. In a fresh `third_mega` world, inspect Sunward and Longreach near X −4530 Z 1990, Heartwater and Meridian near X −565 Z −624, and Pyre near X 2632 Z 3229. Check a deep-water monument and Pyre after all decoration passes in game.
 
+## 0.9.8 concentrated ores (built, NOT deployed)
+
+Jar: `dist/sundered-sea-26.4-0.9.8.jar`, ground cover `dist/sundered-sea-groundcover-26.4-0.9.8.zip` (built with `--giants`). Both pass `tools/check_mod.py`. Terrain, rivers and biomes are unchanged from 0.9.7, so the Natural Resources raster and the Dynmap picture stay valid, but ores generate with chunks: the live world needs regenerating to get them.
+
+- **Trace ores.** Outside their home regions, gold, lapis, diamond and emerald drop to 0.05 (one chunk in twenty gets a vanilla vein). Home regions: gold in Aurum, Kharadun, Stormcrown, Pyre, Beryl and Verdhollow; lapis in Marblehold, Pale Hollow and Dunesea; diamonds in Starfall, Deepeye and Whisperdeep. Regions that had none still have none. The gold bonus along plate belts falls from +1.2 to +0.3.
+- **Geodes** form only in Geodehaven (6×), Marblehold, Deepeye and Whisperdeep (1×). A geode regrows forever, so a trace would still be an endless supply.
+- **Emeralds.** Beryl 3 → 5, Stormcrown 1.5 → 3, Shiverfjord 1 → 2, Kharadun 0.6 → 2. `tools/build_mod.py` adds `ore_emerald` to every land and cave biome (vanilla lists it only in mountain biomes), so the table decides where emeralds form. `tools/build_groundcover.py --giants` keeps that entry in the biome files it replaces.
+- `OreCheck` now also fails if geodes appear outside those four regions or if another region matches Beryl's emeralds.
+- Verified on two throwaway servers (seed 8675309, `third_mega`, the same sixteen 8×8-chunk squares, ore blocks per chunk, 0.9.7 → 0.9.8): Beryl emerald 4.5 → 13.1, Stormcrown 0 → 3.1, Kharadun 0.2 → 2.8, Shiverfjord 0.1 → 2.0; Silverbirch gold 8.3 → 0.8, Starfall gold 8.1 → 0.7, Whisperdeep lapis 8.6 → 0.4, Pyre diamond 4.3 → 0.9, Geodehaven diamond 6.6 → 0.4; budding amethyst only where intended (Geodehaven 1.7). Aurum gold (65), Marblehold lapis (35), Starfall diamond (35), coal, iron, copper and redstone are unchanged; Kharadun gold falls 35 → 27 with the smaller belt bonus.
+- Rollout, when approved: pregenerate a fresh `third_mega` world with this jar and ground cover as for 0.9.7, then replace the live overworld `region`, `entities` and `poi` the same way.
+
 ## 0.9.7 on the live Paper server (deployed 2026-12-18)
 
 The live server is Paper 26.4 on EC2 (`ec2-user@51.20.79.143`, key `ucucraft-countries/minecraft.pem`, systemd unit `minecraft`, directory `/opt/minecraft/server`, console in tmux session `mc`). Paper cannot run the Fabric generator, so the world is pregenerated locally and its overworld terrain copied in:

@@ -7,7 +7,7 @@ from pathlib import Path
 
 def build(game, target, giants=False):
     """giants: the world runs Sundered Sea 0.9.7 or later, whose giant trees every biome lists first
-    and whose palms come next in the palm biomes."""
+    and whose palms come next in the palm biomes. From 0.9.8 every land biome also lists emerald ore."""
     with zipfile.ZipFile(game) as source, zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as pack:
         def emit(path, value):
             pack.writestr(path, json.dumps(value))
@@ -81,6 +81,10 @@ def build(game, target, giants=False):
                 definition['features'][10].extend(['sundered_sea:monument_base', 'sundered_sea:winter_shore'])
                 if biome in palms:
                     vegetal.insert(1, 'sundered_sea:palms')
+            # Sundered Sea 0.9.8 lists emerald ore in every land biome (see tools/build_mod.py);
+            # this pack replaces these biome files, so it must keep that entry.
+            if giants and 'minecraft:ore_emerald' not in definition['features'][6]:
+                definition['features'][6].append('minecraft:ore_emerald')
             if biome in grassland:
                 vegetal.extend(['sundered_sea:meadow_grass', 'sundered_sea:wheat_stand'])
             if biome in woodland:

@@ -21,7 +21,7 @@ The existing country path discount applies to all Golden costs. In subsequent ro
 
 ## What each place can sell
 
-The map generator assigns Rustreach iron and Verdigris copper at 3× base richness, Aurum gold at 3×, Marblehold lapis and Beryl emeralds at 3×, and Geodehaven geodes at 6×. Deepeye has diamond pipes and Starfall has the highest base diamond factor. Wreckers, Glacier and Coralmere have little copper and no base diamond or lapis. These are generator factors. Districts, elevation and plate boundaries affect the actual haul. [Ore table and modifiers](mod/src/main/java/sea/OreProvinces.java)
+The map generator assigns Rustreach iron and Verdigris copper at 3× base richness, Aurum gold and Marblehold lapis at 3×, Beryl emeralds at 5×, and Geodehaven geodes at 6×. Deepeye has diamond pipes and Starfall has the highest base diamond factor. From 0.9.8, gold, lapis, diamond and emerald keep only a trace (0.05×) outside their home regions, and geodes form only in Geodehaven, Marblehold, Deepeye and Whisperdeep. Wreckers, Glacier and Coralmere have little copper and no base diamond or lapis. These are generator factors. Districts, elevation and plate boundaries affect the actual haul. [Ore table and modifiers](mod/src/main/java/sea/OreProvinces.java)
 
 | Parcel family | Public stations and price for one sealed parcel |
 |---|---|

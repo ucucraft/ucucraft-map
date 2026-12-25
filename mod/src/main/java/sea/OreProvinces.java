@@ -8,7 +8,7 @@ import java.util.Locale;
  * Every vanilla overworld ore feature is scaled by a richness factor (0 = absent, 1 = vanilla,
  * up to 6 for geodes). Richness is the region's entry in {@link #TABLE}, varied by:
  * - districts: broad noise, so parts of one region are richer than others (x0.55..1.45);
- * - sutures: belts where plates collide add gold, copper and redstone across regions;
+ * - sutures: belts where plates collide add copper and redstone, and a little gold, across regions;
  * - altitude: gold, emerald and redstone grow richer toward the summits;
  * - kimberlite pipes: diamond-bearing pipes in Deepeye;
  * - the open sea floor: only common ores.
@@ -24,41 +24,46 @@ public final class OreProvinces {
     static final int OCEAN = 32;
     static final int DEEPEYE = 11;
 
+    // Gold, lapis, diamond and emerald are concentrated: outside their home regions they keep only a
+    // trace (0.05: one chunk in twenty gets a vanilla vein), so trade pays. Amethyst geodes regrow
+    // forever, so they form only in Geodehaven, Marblehold, Deepeye and Whisperdeep.
+    // Emerald ore is added to every land and cave biome (tools/build_mod.py), so this column decides
+    // where it forms instead of vanilla's mountain biomes.
     //                                  coal iron copp gold reds lapi diam emer amet
     static final double[][] TABLE = {
-        /*  0 heartland   */ {2.0, 1.0,  .6,   0,   0,   0,   0,   0,  .3},
-        /*  1 westwood    */ {1.5, 1.0,  .6,   0,   0,  .2,   0,   0,  .3},
-        /*  2 stormcrown  */ { .5, 1.6, 1.0, 1.2, 1.0,   0,   0, 1.5,  .3},
-        /*  3 blackmere   */ {1.6, 1.3,  .3,   0,   0,   0,   0,   0,  .2},
-        /*  4 silverbirch */ {1.0, 1.0, 1.0,  .3,   0,  .4,   0,   0,  .3},
-        /*  5 glacier     */ { .3,  .6,  .2,   0,   0,   0,   0,  .5,  .2},
-        /*  6 snowpine    */ { .8, 1.6,  .5,  .3,  .5,   0,   0,  .5,  .3},
-        /*  7 shiverfjord */ { .6, 1.2,  .6,  .4,   0,   0,   0, 1.0,  .3},
-        /*  8 sunscar     */ { .2,  .6, 2.4,  .6, 1.8,   0,   0,   0,  .3},
-        /*  9 dunesea     */ { .3,  .5,  .8,  .3,   0, 1.0,   0,   0,  .2},
-        /* 10 emberleaf   */ {1.0, 1.0,  .6,  .3,  .3,   0,   0,   0,  .3},
-        /* 11 deepeye     */ { .3,  .6,  .3,  .2,  .3,   0,  .6,   0, 1.0},
-        /* 12 rustreach   */ { .5, 3.0,  .5,  .3,   0,   0,   0,   0,  .3},
-        /* 13 marblehold  */ { .3,  .6,  .3,  .2,  .5, 3.0,   0,  .5, 1.0},
-        /* 14 beryl       */ { .3, 1.0,  .6, 1.0,  .5,   0,   0, 3.0,  .3},
-        /* 15 verdigris   */ { .3, 1.0, 3.0,  .6,  .3,   0,   0,   0,  .3},
-        /* 16 wreckers    */ { .6,  .6,  .6,   0,   0,   0,   0,   0,  .2},
-        /* 17 whisperdeep */ { .3,  .6,  .3,  .6, 2.0,  .8,  .8,   0, 1.0},
-        /* 18 lanternport */ {1.6, 1.0, 1.0,   0,   0,   0,   0,   0,  .3},
-        /* 19 kharadun    */ { .2, 1.0, 1.5, 1.6, 1.2,   0,   0,  .6,  .3},
-        /* 20 breezespire */ { .4,  .6, 1.6,   0,  .6,   0,   0,  .4,  .3},
-        /* 21 aurum       */ { .2,  .5,  .6, 3.0,  .3,   0,   0,   0,  .3},
-        /* 22 pyre        */ {   0,  .5,  .6, 1.0, 1.0,   0,  .3,   0,  .3},
-        /* 23 verdhollow  */ { .4,  .6, 1.0, 1.0,   0,  .5,   0,  .4,  .3},
-        /* 24 coralmere   */ { .2,  .3,  .2,   0,   0,   0,   0,   0,  .1},
-        /* 25 palehollow  */ { .6,  .7,  .3,   0, 1.2, 1.2,   0,   0,  .5},
-        /* 26 geodehaven  */ { .3,  .7,  .6,  .5,  .3,  .3,  .4,   0, 6.0},
-        /* 27 mirewood    */ {1.0, 1.2,  .2,   0,   0,   0,   0,   0,  .1},
-        /* 28 mooshroom   */ { .4,  .4,  .2,   0,   0,   0,   0,   0,  .1},
-        /* 29 starfall    */ { .2, 2.6,  .3,  .6,  .3,   0, 2.0,   0,  .5},
-        /* 30 floes       */ { .2,  .3,  .1,   0,   0,   0,   0,   0,  .1},
-        /* 31 skerry      */ { .7,  .8,  .6,   0,   0,   0,   0,   0,  .2},
-        /* 32 open sea    */ { .5,  .5,  .5,   0,   0,   0,   0,   0,  .2},
+        /*  0 heartland   */ {2.0, 1.0,  .6,   0,   0,   0,   0,   0,   0},
+        /*  1 westwood    */ {1.5, 1.0,  .6,   0,   0, .05,   0,   0,   0},
+        /*  2 stormcrown  */ { .5, 1.6, 1.0, 1.2, 1.0,   0,   0, 3.0,   0},
+        /*  3 blackmere   */ {1.6, 1.3,  .3,   0,   0,   0,   0,   0,   0},
+        /*  4 silverbirch */ {1.0, 1.0, 1.0, .05,   0, .05,   0,   0,   0},
+        /*  5 glacier     */ { .3,  .6,  .2,   0,   0,   0,   0, .05,   0},
+        /*  6 snowpine    */ { .8, 1.6,  .5, .05,  .5,   0,   0, .05,   0},
+        /*  7 shiverfjord */ { .6, 1.2,  .6, .05,   0,   0,   0, 2.0,   0},
+        /*  8 sunscar     */ { .2,  .6, 2.4, .05, 1.8,   0,   0,   0,   0},
+        /*  9 dunesea     */ { .3,  .5,  .8, .05,   0, 1.0,   0,   0,   0},
+        /* 10 emberleaf   */ {1.0, 1.0,  .6, .05,  .3,   0,   0,   0,   0},
+        /* 11 deepeye     */ { .3,  .6,  .3, .05,  .3,   0,  .6,   0, 1.0},
+        /* 12 rustreach   */ { .5, 3.0,  .5, .05,   0,   0,   0,   0,   0},
+        /* 13 marblehold  */ { .3,  .6,  .3, .05,  .5, 3.0,   0, .05, 1.0},
+        /* 14 beryl       */ { .3, 1.0,  .6, 1.0,  .5,   0,   0, 5.0,   0},
+        /* 15 verdigris   */ { .3, 1.0, 3.0, .05,  .3,   0,   0,   0,   0},
+        /* 16 wreckers    */ { .6,  .6,  .6,   0,   0,   0,   0,   0,   0},
+        /* 17 whisperdeep */ { .3,  .6,  .3, .05, 2.0, .05,  .8,   0, 1.0},
+        /* 18 lanternport */ {1.6, 1.0, 1.0,   0,   0,   0,   0,   0,   0},
+        /* 19 kharadun    */ { .2, 1.0, 1.5, 1.6, 1.2,   0,   0, 2.0,   0},
+        /* 20 breezespire */ { .4,  .6, 1.6,   0,  .6,   0,   0, .05,   0},
+        /* 21 aurum       */ { .2,  .5,  .6, 3.0,  .3,   0,   0,   0,   0},
+        /* 22 pyre        */ {   0,  .5,  .6, 1.0, 1.0,   0, .05,   0,   0},
+        /* 23 verdhollow  */ { .4,  .6, 1.0, 1.0,   0, .05,   0, .05,   0},
+        /* 24 coralmere   */ { .2,  .3,  .2,   0,   0,   0,   0,   0,   0},
+        /* 25 palehollow  */ { .6,  .7,  .3,   0, 1.2, 1.2,   0,   0,   0},
+        /* 26 geodehaven  */ { .3,  .7,  .6, .05,  .3, .05, .05,   0, 6.0},
+        /* 27 mirewood    */ {1.0, 1.2,  .2,   0,   0,   0,   0,   0,   0},
+        /* 28 mooshroom   */ { .4,  .4,  .2,   0,   0,   0,   0,   0,   0},
+        /* 29 starfall    */ { .2, 2.6,  .3, .05,  .3,   0, 2.0,   0,   0},
+        /* 30 floes       */ { .2,  .3,  .1,   0,   0,   0,   0,   0,   0},
+        /* 31 skerry      */ { .7,  .8,  .6,   0,   0,   0,   0,   0,   0},
+        /* 32 open sea    */ { .5,  .5,  .5,   0,   0,   0,   0,   0,   0},
     };
 
     /** Large veins need at least this richness of their metal. */
@@ -84,7 +89,7 @@ public final class OreProvinces {
             // Only the belt's core carries ore, so its faint edges do not spread traces everywhere.
             double s = TerrainDetail.smooth(.3, .8, suture(mx, mz));
             switch (ore) {
-                case GOLD -> r += 1.2 * s;
+                case GOLD -> r += .3 * s;      // a trace of gold along the belts; Aurum and Kharadun hold the rest
                 case COPPER -> r += 1.0 * s;
                 case REDSTONE -> r += .7 * s;
                 default -> {}
