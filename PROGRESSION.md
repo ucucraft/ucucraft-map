@@ -49,7 +49,7 @@ The [post-Iron trade proposal](TRADE_ERAS.md) specifies foreign consignments, ou
 
 ## Ships on the current ladder
 
-With the UCUCraft BlockShips fork and DefCoreLib installed, Iron unlocks the small cargo ship, Golden the large cargo ship, Diamond the wheel, and Netherite the balloon, airship and custom hull assembly. A custom hull can fly through block density or thrust, so it shares the airship tier. Passengers can travel with an eligible captain at any era. Ordinary boats remain available from Stone. Crafting, including claimed automated crafters, uses the country era. Launching a traded kit and taking the helm check the operator’s current country. The wheel at Diamond allows dock construction before launching a custom hull.
+With the UCUCraft BlockShips fork and DefCoreLib installed, Iron unlocks the small cargo ship, the wheel and custom hulls, and Golden the large cargo ship. A custom hull may have 100 blocks at Iron, 200 at Mechanisms, 300 at Golden, 400 at Letters, 550 at Gunpowder, 700 at Diamond, 1000 at Relics and 1500 at Netherite (`blockships.custom-max-blocks`). It can also fly through block density or thrust. Passengers can travel with an eligible captain at any era. Ordinary boats remain available from Stone. Crafting, including claimed automated crafters, uses the country era. Launching a traded kit and taking the helm check the operator’s current country.
 
 The ship rules use named eras under `blockships.eras` in Countries config. The late reward works independently of any future restriction on netherite armor. [Fork setup](../BlockShips/README.md) · [Ship policy](../ucucraft-countries/src/main/java/com/ucucraft/countries/era/BlockShipsGate.java)
 
