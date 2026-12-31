@@ -6,7 +6,7 @@ For a shorter overview with links that work on GitHub, see the organization's [n
 
 Names, commands, permissions, prefixes, message channels and versions follow the [plugin conventions](CONVENTIONS.md). Every plugin README lists its own under Commands, Permissions, Placeholders and Messages.
 
-For era prices, gear-based mob scaling, regional drops and enchanting-table trim combinations, see the [progression guide](PROGRESSION.md).
+For era prices, gear-based mob scaling, regional drops and enchanting, see the [progression guide](PROGRESSION.md).
 
 For proposed post-Iron trade gates, map-specific exports and shared reserve limits, see the [trade era design](TRADE_ERAS.md).
 
@@ -56,7 +56,8 @@ Read the row for the behavior being changed. The first column runs from the cons
 | Fishing → Items | Items owns every fish, rod and bait ID, name, model, durability and recipe. Fishing builds stacks through the [CustomItems service](../ucucraft-items/src/main/java/net/ucucraft/items/api/CustomItems.java) and keys rod stats, bait effects and fish kinds by item ID in `gear.yml` and `fish.yml`. Items draws a placeholder icon for any item with a `placeholder` entry. Fishing's `ConfigFilesTest` checks every ID against the Items config. |
 | Fishing → Countries | A rod's `era` in Fishing `gear.yml` is an era ID; the cast checks it with `CountriesAPI.eraIndexOf` against the caster's country. Coffer marks avoid claimed chunks. |
 | Fishing → Natural Resources and Weather | ClimateMap supplies region, belt and sea-floor height for catch tables, open-sea detection and coffer placement. WeatherApi supplies season, local conditions and events. Fish filters use the same region, belt, season, condition and event keys; `ConfigFilesTest` checks region keys against `world_data_meta.json`. Both services are optional. |
-| Fishing → Skills | Treasure makes paper tagged `ucucraftskills:trim_pattern` (`angler`, `mariner` and the other water patterns) and `ucucraftskills:scroll_class`. Every paper pattern must exist in Skills `enchanting.table-patterns`; [sources table](../ucucraft-skills/docs/enchantment-sources.md). |
+| Fishing → Skills | Treasure makes scrolls: paper tagged `ucucraftskills:scroll_class`. |
+| Items → Countries, Mobs | The Border Stone and Path Charter act in Countries (`land/CountryItemListener`), the War Banner in Mobs (`swarm/Invasions`). Countries' era `trophy` payments name Items ids. |
 | Mobs → Skills | Regional finds and swarm rewards create paper tagged `ucucraftskills:scroll_class` with a class ID such as `warrior` or `hunter`. Skills reads it in [ScrollItem](../ucucraft-skills/src/main/java/com/ucucraft/skills/item/ScrollItem.java). Regional finds, pool `item-drops` (`"template:<pattern>"`), swarms and pirate coffers drop Runesmith templates: vanilla smithing templates, or paper tagged `ucucraftskills:trim_pattern` for Skills table patterns. Check the Mobs reward config when changing class IDs or rune materials. |
 
 Countries also declares optional PlaceholderAPI, dynmap and Titles integrations. Its dynmap hook exposes gameplay claims. The BlueMap viewer documented in the map repo displays generated terrain. No shared claim overlay is wired between them here.
